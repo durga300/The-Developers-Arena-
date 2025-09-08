@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Django Blog API - Client</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <header class="container">
+        <h1>Blog Posts</h1>
+        <p class="subtitle">Simple UI powered by Django REST Framework</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Create Post</h2>
+            <form id="create-form">
+                <label>Title
+                    <input type="text" id="title" placeholder="Post title" required />
+                </label>
+                <label>Content
+                    <textarea id="content" placeholder="Write something..." required></textarea>
+                </label>
+                <button type="submit">Create</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="list-header">
+                <h2>All Posts</h2>
+                <button id="refresh">Refresh</button>
+            </div>
+            <ul id="posts" class="posts"></ul>
+        </section>
+    </main>
+
+    <script>
+        const API = '/api/posts/';
+
+        const postsEl = document.getElementById('posts');
+        const form = document.getElementById('create-form');
+        const refreshBtn = document.getElementById('refresh');
+
+        async function fetchPosts() {
+            const res = await fetch(API);
+            const data = await res.json();
+            postsEl.innerHTML = '';
+            data.forEach(p => {
+                const li = document.createElement('li');
+                li.className = 'post-item';
+                li.innerHTML = `
+                    <div class="post">
+                        <div class="post-title">${p.title}</div>
+                        <div class="post-content">${p.content}</div>
+                        <div class="post-meta">Created: ${new Date(p.created_at).toLocaleString()}</div>
+                        <div class="actions">
+                            <button data-id="${p.id}" class="delete">Delete</button>
+                        </div>
+                    </div>
+                `;
+                postsEl.appendChild(li);
+            });
+        }
+
+        async function createPost(evt) {
+            evt.preventDefault();
+            const title = document.getElementById('title').value.trim();
+            const content = document.getElementById('content').value.trim();
+            if (!title || !content) return;
+            await fetch(API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, content })
+            });
+            form.reset();
+            fetchPosts();
+        }
+
+        async function deletePost(id) {
+            await fetch(`${API}${id}/`, { method: 'DELETE' });
+            fetchPosts();
+        }
+
+        postsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('button.delete');
+            if (btn) deletePost(btn.getAttribute('data-id'));
+        });
+
+        form.addEventListener('submit', createPost);
+        refreshBtn.addEventListener('click', fetchPosts);
+        fetchPosts();
+    </script>
+</body>
+</html>
+

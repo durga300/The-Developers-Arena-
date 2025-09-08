@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ action }} Post - Django Blog{% endblock %}
+{% block content %}
+	<a class="muted" href="{% url 'post_list' %}">&larr; Back</a>
+	<h1>{{ action }} Post</h1>
+	<form method="post" class="form" id="post-form"
+		data-api-create-url="{% url 'api_post_list' %}"
+		{% if post %}data-api-detail-url="{% url 'api_post_detail' post.pk %}"{% endif %}
+	>
+		{% csrf_token %}
+		{{ form.non_field_errors }}
+		<div class="form-field">
+			<label for="id_title">Title</label>
+			{{ form.title }}
+		</div>
+		<div class="form-field">
+			<label for="id_slug">Slug</label>
+			{{ form.slug }}
+		</div>
+		<div class="form-field">
+			<label for="id_content">Content</label>
+			{{ form.content }}
+		</div>
+		<button type="submit" class="button primary">{{ action }}</button>
+	</form>
+{% endblock %}
+
+

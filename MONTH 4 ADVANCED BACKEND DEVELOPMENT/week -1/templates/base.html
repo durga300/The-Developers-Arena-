@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{% block title %}Django Blog{% endblock %}</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+	<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+	<script defer src="{% static 'js/app.js' %}"></script>
+	{% block head %}{% endblock %}
+</head>
+<body>
+	<header class="site-header">
+		<div class="container">
+			<a class="brand" href="{% url 'post_list' %}">Django Blog</a>
+			<nav class="nav">
+				<a href="{% url 'post_create' %}" class="button primary">New Post</a>
+			</nav>
+		</div>
+	</header>
+	<main class="container">
+		{% block content %}{% endblock %}
+	</main>
+	<footer class="site-footer">
+		<div class="container">
+			<p>&copy; {{ now|date:'Y' }} Django Blog</p>
+		</div>
+	</footer>
+</body>
+</html>
+
+

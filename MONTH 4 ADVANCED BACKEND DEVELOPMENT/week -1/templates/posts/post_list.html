@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Posts - Django Blog{% endblock %}
+{% block content %}
+	<h1>Posts</h1>
+	<div id="post-list" class="card-list" data-api-list-url="{% url 'api_post_list' %}">
+		{% for post in posts %}
+			<a class="card" href="{% url 'post_detail' post.pk %}" data-id="{{ post.pk }}">
+				<h3>{{ post.title }}</h3>
+				<p class="muted">{{ post.created_at }}</p>
+			</a>
+		{% empty %}
+			<p class="muted">No posts yet.</p>
+		{% endfor %}
+	</div>
+{% endblock %}
+
+

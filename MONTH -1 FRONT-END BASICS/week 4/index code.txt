@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durga Prasad - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Durga Prasad</h1>
+            <p class="header-subtitle">Web Designer & Developer</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">DP</a>
+            <button class="mobile-menu-btn" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-list" id="nav-list">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="about">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <p class="section-subheader">Get to know who I am and what drives my passion for web development</p>
+        </div>
+        <div class="about-content">
+            <div class="profile-container">
+                <img src="https://sigmawire.net/i/03/gn1qz0.jpg" alt="Durga Prasad" class="profile-img">
+            </div>
+            <div class="about-text">
+                <p>I'm a passionate web designer with 6 months of experience building web applications. I specialize in creating intuitive and efficient solutions for complex problems, with a focus on user experience and clean code.</p>
+                <p>My journey in tech began with a curiosity about how websites work, which quickly evolved into a passion for creating digital experiences that are both functional and beautiful.</p>
+                <p>When I'm not coding, you can find me contributing to open source projects or writing technical blog posts about web development and software engineering best practices. I'm constantly learning new technologies and techniques to stay at the forefront of this rapidly evolving field.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <h2>Skills</h2>
+            <p class="section-subheader">Technologies and tools I work with to bring ideas to life</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fab fa-html5"></i>
+                <h3 class="skill-title">HTML5</h3>
+                <p>Semantic markup</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-css3-alt"></i>
+                <h3 class="skill-title">CSS3</h3>
+                <p>Modern layouts</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-js"></i>
+                <h3 class="skill-title">JavaScript</h3>
+                <p>Dynamic interfaces</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-python"></i>
+                <h3 class="skill-title">Python with ML</h3>
+                <p>Data analysis</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-paint-brush"></i>
+                <h3 class="skill-title">UI/UX</h3>
+                <p>User-centered design</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-database"></i>
+                <h3 class="skill-title">SQL</h3>
+                <p>Data management</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-camera"></i>
+                <h3 class="skill-title">Photoshop</h3>
+                <p>Image editing</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3 class="skill-title">Cyber Security</h3>
+                <p>Web protection</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2>Projects</h2>
+            <p class="section-subheader">A selection of my recent work and personal projects</p>
+        </div>
+        <div class="projects-grid">
+            <article class="project-card">
+                <img src="https://sigmawire.net/i/03/Xcomrn.jpg" alt="AI Chat Bot">
+                <div class="project-content">
+                    <h3>AI Chat Bot</h3>
+                    <p>An intelligent conversation assistant that uses machine learning to provide natural and helpful responses to user inquiries.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">ML</span>
+                        <span class="tech-tag">LSTM</span>
+                    </div>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40" alt="Health Guide Device">
+                <div class="project-content">
+                    <h3>Health Guide Device</h3>
+                    <p>A wearable IoT device that monitors heart rate and provides real-time health insights through a companion application.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">C language</span>
+                    </div>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <img src="https://sigmawire.net/i/03/fsCGty.jpg" alt="Car Robot">
+                <div class="project-content">
+                    <h3>Car Robot</h3>
+                    <p>An autonomous robot car built with Raspberry Pi that can navigate obstacles and follow programmed routes efficiently.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Raspberry Pi</span>
+                        <span class="tech-tag">Materials</span>
+                    </div>
+                    <a href="#" class="project-link">View Project →</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p class="section-subheader">Interested in working together? Feel free to reach out!</p>
+        </div>
+        <div class="contact-content">
+            <div class="social-links">
+                <a href="https://github.com/durga300"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/durga-prasad-48a943315?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BnCHADWtUSb%2BvKhwulMih1g%3D%3D"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:durga32539@gmail.com"><i class="far fa-envelope"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 Gabbita Durga Prasad. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://github.com/durga300"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/durga-prasad-48a943315?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BnCHADWtUSb%2BvKhwulMih1g%3D%3D"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:durga32539@gmail.com"><i class="far fa-envelope"></i></a>
+            </div>
+            <p class="copyright">Designed with ❤️ by Durga Prasad</p>
+        </div>
+    </footer>
+
+    <!-- Theme toggle button -->
+    <button class="theme-toggle" id="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Delete {{ post.title }} - Django Blog{% endblock %}
+{% block content %}
+	<a class="muted" href="{% url 'post_detail' post.pk %}">&larr; Cancel</a>
+	<h1>Delete "{{ post.title }}"?</h1>
+	<form method="post">
+		{% csrf_token %}
+		<button type="submit" class="button danger">Confirm Delete</button>
+	</form>
+{% endblock %}
+
+

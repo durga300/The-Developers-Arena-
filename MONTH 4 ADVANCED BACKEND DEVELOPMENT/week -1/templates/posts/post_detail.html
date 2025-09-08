@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ post.title }} - Django Blog{% endblock %}
+{% block content %}
+	<a class="muted" href="{% url 'post_list' %}">&larr; Back</a>
+	<h1>{{ post.title }}</h1>
+	<p class="muted">{{ post.created_at }}</p>
+	<div class="prose">{{ post.content|linebreaks }}</div>
+	<p class="actions">
+		<a class="button" href="{% url 'post_update' post.pk %}">Edit</a>
+		<a class="button danger" href="{% url 'post_delete' post.pk %}">Delete</a>
+	</p>
+{% endblock %}
+
+
